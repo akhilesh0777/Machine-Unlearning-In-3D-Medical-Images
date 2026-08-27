@@ -3,18 +3,20 @@ Configs for training & testing
 Written by Whalechen
 '''
 
-import argparse
+import argparse, os
+
+SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 
 def parse_opts():
     parser = argparse.ArgumentParser()
     parser.add_argument(
         '--data_root',
-        default='./data',
+        default=os.path.join(SCRIPT_DIR, 'datasets', 'data'),
         type=str,
         help='Root directory path of data')
     parser.add_argument(
         '--img_list',
-        default='./data/train.txt',
+        default=os.path.join(SCRIPT_DIR, 'datasets', 'data', 'train.txt'),
         type=str,
         help='Path for image list file')
     parser.add_argument(
@@ -72,7 +74,7 @@ def parse_opts():
     )
     parser.add_argument(
         '--pretrain_path',
-        default='pretrain/resnet_50.pth',
+        default=os.path.join(SCRIPT_DIR, 'datasets', 'pretrain', 'resnet_50.pth'),
         type=str,
         help=
         'Path for pretrained model.'

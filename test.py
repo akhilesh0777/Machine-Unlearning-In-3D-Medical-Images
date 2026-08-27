@@ -64,7 +64,7 @@ def test(data_loader, model, img_names, sets):
         [depth, height, width] = data.shape
         mask = probs[0]
         scale = [1, depth*1.0/mask_d, height*1.0/mask_h, width*1.0/mask_w]
-        mask = ndimage.interpolation.zoom(mask, scale, order=1)
+        mask = ndimage.zoom(mask.detach().cpu().numpy(), scale, order=1)
         mask = np.argmax(mask, axis=0)
         
         masks.append(mask)
@@ -79,9 +79,9 @@ if __name__ == '__main__':
     sets.phase = 'test'
 
     # getting model
-    checkpoint = torch.load(sets.resume_path)
+    checkpoint = torch.load(r"C:\Users\akhil\Desktop\MedicalNet\datasets\pretrain\resnet_50.pth")
     net, _ = generate_model(sets)
-    net.load_state_dict(checkpoint['state_dict'])
+    net.load_state_dict(checkpoint['state_dict'], strict=False)
 
     # data tensor
     testing_data =BrainS18Dataset(sets.data_root, sets.img_list, sets)
